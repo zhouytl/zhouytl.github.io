@@ -1,0 +1,79 @@
+*{box-sizing:border-box}
+body{margin:0;color:#212020;font:600 16px/1.5 "Space Grotesk",Arial,sans-serif}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:0;z-index:5;background:white}
+header{display:flex;align-items:center;padding:2.5vw 3vw;gap:2.5vw}
+header a,.box{text-decoration:none}
+.name,h3,h4{font:400 calc(16px + .6vw)/1.2 "Archivo Black",Arial,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+nav{display:flex;align-items:center;flex:1;gap:1.5vw}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+button{display:none}
+.box{display:flex;align-items:center;justify-content:center;text-transform:uppercase;border:2px solid;line-height:1.25;text-align:center;transition:color .2s,background .2s}
+.box:hover{background:#212020;color:white;border-color:#212020}
+nav .box{margin-left:auto;width:94px;height:72px}
+p{margin:0}
+.home{margin-top:calc(-72px - 5vw);min-height:calc(72px + 58.67vw);padding:calc(72px + 15vw) 0 10vw 10.9vw;background:linear-gradient(#bfbfbf26,#bfbfbf26),url(DSC06970.webp) 66.5168% 68.0042%/cover}
+header{position:relative;z-index:1}
+.home div{width:46.6vw}
+.home p+p,footer p+p{margin-top:16px}
+.home .box{margin-top:35px;width:22.85vw;min-height:63px}
+footer{text-align:center;padding:4.25vw 6vw}
+h4{font-size:calc(16px + .72vw);line-height:1.17;margin:0 0 31px}
+
+
+.research{margin:9.6vw 3vw 0}
+article{border-top:1px solid}
+article img{display:block;width:100%;object-fit:contain}
+h3{font-size:calc(16px + 1.44vw);line-height:1.1424;margin:32px 0 19px}
+.core,.basin{display:grid;align-items:start}
+.core{padding:5vw 3.9vw 6.65vw 8.3vw;grid-template-columns:22.6vw 1fr;gap:8.25vw}
+.core div{padding-top:14px}
+.core p+p{margin-top:27.5px}
+.sisters{padding:21vw 7.9vw 11vw}
+.sisters h3{margin:48px 0 30px}
+.sisters img{width:69.7%;aspect-ratio:697/358;object-fit:cover;margin:50px 0 10px}
+.sisters p:last-child{width:69.7%}
+.basin{grid-template-columns:42.65vw 1fr;gap:3.7vw 4.75vw;padding:15.2vw 4vw 10vw}
+.basin div{padding-top:7px}
+.basin h3{margin-top:26px}
+.basin p+p{margin-top:49px}
+.basin>p{grid-column:1/-1;margin:0 -4vw}
+@media(max-width:767px){
+header{height:84px;justify-content:space-between;padding:0 6vw}
+.name{font-size:min(16px,4.8vw)}
+button{display:block;width:48px;height:48px;background:transparent;border:0;cursor:pointer}
+button:before,button:after{content:"";display:block;height:1px;background:currentColor;margin:10px 0}
+nav{display:none}
+.open{overflow:hidden;background:#bfbfbf}
+.open nav{display:flex;position:fixed;inset:84px 0 0;background:#bfbfbf;flex-direction:column;justify-content:center;font-size:8.5vw;gap:3vw}
+.open nav .box{margin:12vh 0 2vh;width:210px;height:77px;font-size:19px}
+.open button:before{transform:translateY(5.5px) rotate(45deg)}
+.open button:after{transform:translateY(-5.5px) rotate(-45deg)}
+.home{margin-top:-84px;padding:calc(84px + 33.8vw) 6vw 96vw;min-height:100svh}
+.home div{width:auto}
+.home .box{width:61.4%;min-height:59px;padding:6px 12%;margin-top:10px}
+footer{padding:45px 6vw}
+
+.research{margin:10vw 6vw 0}
+article,.core,.sisters,.basin{display:block;padding:12vw 0}
+article img,.sisters img,.sisters p:last-child{width:100%;margin:0 0 24px}
+.core img{max-height:60vh}
+.basin>p,.sisters img{margin:24px 0 0}
+h3,.sisters h3{font-size:6vw;overflow-wrap:anywhere;margin:24px 0}
+}
+
+.tools{position:relative}
+.tools summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.6em}
+.tools summary::-webkit-details-marker{display:none}
+.tools summary::after{content:"";width:.38em;height:.38em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.tools[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.options{position:absolute;top:calc(100% + 12px);left:-16px;width:max-content;background:white;border:1px solid #212020;padding:5px}
+.options a{display:block;padding:11px 15px}
+.options a:hover,.options a:focus-visible{background:#212020;color:white}
+@media(max-width:767px){
+ .open nav{overflow-y:auto;justify-content:safe center;padding:18px 0}
+ .tools summary{justify-content:center}
+ .options{position:static;text-align:center;background:none;border:none;margin:10px auto 0;font-size:clamp(16px,5vw,21px)}
+ .open nav .box{flex-shrink:0;margin-top:6vh}
+}
